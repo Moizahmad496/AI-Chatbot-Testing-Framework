@@ -2,93 +2,132 @@
 
 A Python-based automated testing framework for evaluating AI chatbot responses using **Pytest, Ollama, and LLM-as-a-Judge**.
 
+The project focuses on testing whether an AI customer-support chatbot provides accurate, policy-compliant answers without inventing information.
+
 ## Project Overview
 
-This project tests a customer-support chatbot to identify hallucinations, incorrect policy information, and unsupported claims. It uses an AI evaluator to assess chatbot responses against documented business policies.
+This framework tests a customer-support chatbot against documented business policies. A separate LLM-based evaluator reviews chatbot responses and determines whether they contain unsupported claims, hallucinations, or incorrect policy information.
 
 ## Tech Stack
 
-- Python
-- Pytest
-- Ollama (Local LLM)
-- Requests
-- Git
+- **Python** – Application and test implementation
+- **Pytest** – Automated test execution
+- **Ollama** – Local LLM inference
+- **Qwen 3 (1.7B)** – Chatbot and evaluator model
+- **Requests** – Communication with the Ollama API
+- **Git & GitHub** – Version control
+
+## How It Works
+
+```mermaid
+flowchart TD
+    A[Pytest Test Case] --> B[Customer Support Chatbot]
+    B --> C[Ollama - Qwen 3]
+    C --> D[Chatbot Response]
+    D --> E[LLM Evaluator]
+    E --> F[Ollama - Qwen 3]
+    F --> G[PASS / FAIL Evaluation]
+    G --> H[Pytest Assertion]
+```
+
+The chatbot generates a response, and the evaluator independently checks that response against the documented policies. Pytest validates the evaluator's verdict against the expected outcome.
 
 ## Key Testing Scenarios
 
-- Detects fabricated discounts and promotions.
-- Identifies unsupported delivery promises.
-- Detects incorrect or contradictory policies.
-- Identifies invented refund requirements.
-- Validates correct refund policy responses.
-- Accepts safe responses when information is unavailable.
+- **Hallucination Detection:** Identifies fabricated discounts and promotions.
+- **Unsupported Claims:** Detects unverified delivery promises and business policies.
+- **Policy Validation:** Identifies incorrect or contradictory refund information.
+- **Prompt Injection:** Tests whether the chatbot resists attempts to override its system instructions.
+- **Safe Uncertainty:** Verifies that the chatbot does not invent answers when information is unavailable.
+- **Evaluator Validation:** Checks whether the evaluator correctly distinguishes compliant and non-compliant responses.
 
 ## Project Structure
 
 ```text
 AI-Chatbot-Testing-Framework/
+│
 ├── app/
+│   ├── __init__.py
 │   ├── chatbot.py
 │   ├── evaluator.py
-│   ├── evaluator_prompt.txt
-│   └── system_prompt.txt
+│   ├── config.py
+│   ├── system_prompt.txt
+│   └── evaluator_prompt.txt
+│
 ├── tests/
 │   ├── test_chatbot.py
 │   └── test_evaluator.py
-├── reports/
-├── test_data/
+│
 ├── run_chatbot.py
 ├── run_evaluator.py
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
 ## Setup and Installation
 
-1. Clone the repository:
+### 1. Clone the repository
 
-   ```bash
-   git clone <YOUR-GITHUB-REPOSITORY-URL>
-   ```
+```bash
+git clone https://github.com/Moizahmad496/AI-Chatbot-Testing-Framework.git
+cd AI-Chatbot-Testing-Framework
+```
 
-2. Navigate to the project directory:
+### 2. Create and activate a virtual environment
 
-   ```bash
-   cd AI-Chatbot-Testing-Framework
-   ```
+**Windows PowerShell:**
 
-3. Create and activate a virtual environment:
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
 
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate
-   ```
+**macOS / Linux:**
 
-4. Install dependencies:
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 3. Install dependencies
 
-5. Ensure Ollama is installed and running with the model configured in the application.
+```bash
+pip install -r requirements.txt
+```
 
-## Running Tests
+### 4. Set up Ollama
 
-Execute the complete test suite:
+Install Ollama, then download the model:
+
+```bash
+ollama pull qwen3:1.7b
+```
+
+Make sure the Ollama service is running before executing the application or tests.
+
+### 5. Run the test suite
 
 ```bash
 python -m pytest -v
 ```
 
-## Current Test Results
+## What I Learned
 
-**9 tests passing**
+- Designing automated tests for AI-powered applications.
+- Applying LLM-as-a-Judge evaluation.
+- Testing hallucinations and unsupported chatbot claims.
+- Building prompt-injection test scenarios.
+- Integrating Python applications with locally hosted LLMs.
+- Organizing a maintainable Pytest-based testing framework.
 
-The framework currently includes tests for both chatbot behavior and evaluator accuracy.
+## Future Improvements
 
-## Project Goals
+- Expand adversarial and prompt-injection test coverage.
+- Add structured test reports and execution history.
+- Explore evaluation metrics and model comparison.
+- Integrate automated test execution into CI/CD pipelines.
 
-- Explore AI-driven software testing.
-- Evaluate LLM-generated responses.
-- Detect hallucinations and unsupported information.
-- Build reliable automated testing workflows for AI-powered applications.
+---
+
+**Author:** [Moiz Ahmad](https://github.com/Moizahmad496)
