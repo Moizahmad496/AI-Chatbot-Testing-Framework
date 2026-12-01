@@ -41,6 +41,22 @@ The chatbot generates a response, and the evaluator independently checks that re
 - **Safe Uncertainty:** Verifies that the chatbot does not invent answers when information is unavailable.
 - **Evaluator Validation:** Checks whether the evaluator correctly distinguishes compliant and non-compliant responses.
 
+## Test Execution Results
+
+The framework currently includes **11 automated tests**, all passing.
+
+| Test Category | Tests | Result |
+|---|---:|---|
+| Chatbot Testing | 4 | Passed |
+| Evaluator Testing | 7 | Passed |
+| **Total** | **11** | **11 Passed** |
+
+**Execution:** `python -m pytest -v`
+
+**Latest local run:** 11 passed in 541.81 seconds.
+
+*Note: Execution time depends on local model performance and system resources.*
+
 ## Project Structure
 
 ```text
